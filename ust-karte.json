@@ -1,0 +1,48 @@
+{
+  "schluessel": "odis-bowl",
+  "laden": "Odi’s Bowl Oelde",
+  "repo": "~/dev/gastronomie/OdisBowl",
+  "quelle": "Menue/menu.json (origin/main 2ab0abd, abgeleitet mit karte-ableiten.js); Getränke und Menü-Aufpreis seit 22.10.2026 (Commit 47f769b), vorher keine Getränke auf der Karte",
+  "monate": { "von": "2026-10", "bis": "2026-10" },
+  "bericht": {
+    "status": ["confirmed", "preparing", "ready", "delivered"],
+    "nur": "inhaber",
+    "quelle": "server.js POST /api/admin/send-monthly: status $in confirmed/preparing/ready/delivered, createdAt im Kalendermonat (Container-Zeit UTC), kein Testfilter"
+  },
+  "speisen": ["Bowl", "Wrap", "Açaí-Bowl"],
+  "getraenke": {
+    "Coca-Cola Original": 2.9,
+    "Coca-Cola Zero": 2.9,
+    "Proviant Bio Limonade Orange": 2.9,
+    "Proviant Bio Limonade Rhabarber": 2.9,
+    "Proviant Bio Limonade Limette & Minze": 2.9,
+    "Proviant Bio Schorle Kirsche & Granatapfel": 2.9,
+    "Richard's Sun Ice Tea Peach": 2.9,
+    "Richard's Sun Ice Tea Lemon": 2.9,
+    "Richard's Sun Ice Tea Pomegranate": 2.9,
+    "Richard's Sun Ice Tea Blueberry": 2.9,
+    "Gesaris Mineralwasser Classic": 2.9,
+    "Gesaris Mineralwasser Still": 2.9,
+    "Gesaris Apfelschorle": 2.9,
+    "Pott's Cola Mix": 2.9
+  },
+  "milchgetraenke": {},
+  "pfand": [],
+  "menues": {},
+  "menueBaukasten": {
+    "name": "\\(Menü\\)\\s*$",
+    "getraenkExtra": "^\\s*Getränk:\\s*(.+)$",
+    "hinweis": "Bowl/Wrap „(Menü)“ = Gericht + Getränk für 2,00 € Aufpreis (menu.json: menue 2). Gericht = Positionspreis − 2,00 €, Getränk = Kartenpreis 2,90 €."
+  },
+  "gratis": { "muster": "\\s*\\(GRATIS\\)\\s*$" },
+  "extras": {
+    "folgenPosition": [],
+    "folgenPositionMuster": ["^Basic:", "^Gemüse & Obst:", "^Hot Special:", "^Sauce:", "^Topping:", "^Toppings:", "^Layer:", "^Protein:", "^Extra:"],
+    "pfandMuster": ["^Pfand\\b"],
+    "getraenkMuster": []
+  },
+  "annahmen": [
+    "Aufpreise der Bausteine (Gemüse, Hot Special, Toppings, Saucen, Layer) gehören zum Gericht (7 %).",
+    "Açaí-Bowl ist Speise (7 %)."
+  ]
+}
