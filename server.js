@@ -10,6 +10,7 @@ const jwt        = require('jsonwebtoken');
 const crypto     = require('crypto');
 const fs         = require('fs');
 const { webBestellungAusRequest } = require('./bestellung');
+const { kundenIdAusKopf } = require('./kundenkonto');
 const { kasseAnmerkung } = require('./kasse');
 const autoAnnahme = require('./auto-annahme');
 const Zeiten     = require('./oeffnungszeiten');
@@ -295,6 +296,12 @@ function auth(req, res, next) {
 }
 
 // ─── Customer Auth (JWT) ──────────────────────────────────────────
+// Für die Bestellwege: Kunden-ID aus dem mitgeschickten Token oder null. Wirft nie,
+// ein abgelaufenes oder kaputtes Token verhindert keine Bestellung.
+function kundeAusAnfrage(req) {
+  return kundenIdAusKopf(req.headers.authorization, t => jwt.verify(t, process.env.JWT_SECRET));
+}
+
 function customerAuth(req, res, next) {
   const auth = req.headers.authorization;
   if (!auth || !auth.startsWith('Bearer ')) {
@@ -667,15 +674,9 @@ app.post('/api/orders', async (req, res) => {
     const zeit = await bestellzeitPruefen(req, res);   // Laden zu → nur mit gültiger Wunschzeit
     if (!zeit) return;
 
-    // userId aus Kunden-JWT extrahieren falls vorhanden (Gastbestellung bleibt möglich)
-    let userId = null;
-    const authHeader = req.headers.authorization;
-    if (authHeader && authHeader.startsWith('Bearer ')) {
-      try {
-        const decoded = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET);
-        userId = decoded.id;
-      } catch {} // Gastbestellung – kein Fehler
-    }
+    // Angemeldeter Gast: Bestellung seinem Kundenkonto zuordnen (kundenkonto.js).
+    // Ohne oder mit ungültigem Token bleibt es eine Gastbestellung.
+    const userId = kundeAusAnfrage(req);
 
     const orderNum = await getNextOrderNum();
 
@@ -890,6 +891,7 @@ app.post('/api/create-stripe-checkout', async (req, res) => {
     const order = new Order({
       items, subtotal, deliveryFee, serviceFee, total,
       customer, mode, note, orderNum, wunschzeit, vorbestellung,
+      userId: kundeAusAnfrage(req),   // angemeldeter Gast → Verlauf im Kundenkonto
       discount: rabatt,
       coupon: rabatt > 0 ? RABATT_CODE : null,
       payment: 'stripe', paymentStatus: 'pending',
