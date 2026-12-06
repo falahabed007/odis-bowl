@@ -2407,6 +2407,7 @@ function speiseInWarenkorb() {
         else warenkorb.push({ id: Date.now(), name: name, preis: preis, basePreis: preis, qty: 1, extraDetails: extraDetails, note: itemNote });
         addFreePizzaIfNeeded();
         renderWarenkorb();
+        if (window.Zaehlung) Zaehlung.ereignis('warenkorb');   // OPT:ZAEHLUNG
         document.getElementById(activePopupId).style.display = 'none';
     }
 }
@@ -2923,6 +2924,7 @@ function openCheckoutModal() {
     const lieferung = currentSelection === 'delivery';
 
     modal.style.display = 'flex';
+    if (window.Zaehlung) Zaehlung.ereignis('formular');   // OPT:ZAEHLUNG
     modalTitle.innerText = lieferung ? "Kasse: Lieferung" : "Kasse: Abholung";
     document.getElementById('address-fields').style.display = lieferung ? 'block' : 'none';
     WANN.meldung = '';
@@ -5783,6 +5785,7 @@ body.modal-open {
       warenkorb = Nachbestellen.zusammenfuehren(warenkorb, r.korb);
       addFreePizzaIfNeeded();
       renderWarenkorb();
+      if (window.Zaehlung) Zaehlung.ereignis('warenkorb');   // OPT:ZAEHLUNG
     }
 
     const zeilen = [];
@@ -5825,6 +5828,13 @@ body.modal-open {
       if (dot && localStorage.getItem('customerToken')) dot.style.display = 'block';
     } catch (e) {}
   });
+</script>
+
+<!-- OPT:ANSCHLUSS – Bausteine der Bestellseiten-Optimierung (je eigene Datei, hier nur angeschlossen) -->
+<!-- OPT:ZAEHLUNG – Besucher zählen ohne Cookies, nur Tagessummen am eigenen Server -->
+<script src="zaehlung.js"></script>
+<script>
+  if (window.Zaehlung) Zaehlung.starten({ backend: window.FLUEVATE_BACKEND, schluessel: 'odisbowlNichtZaehlen' });
 </script>
 
 </body>

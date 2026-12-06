@@ -287,6 +287,7 @@
     else warenkorb.push({ id: Date.now(), name, preis, basePreis: preis, qty: 1, extraDetails, note });
     if (typeof addFreePizzaIfNeeded === 'function') addFreePizzaIfNeeded();
     renderWarenkorb();
+    if (window.Zaehlung) window.Zaehlung.ereignis('warenkorb');   // OPT:ZAEHLUNG (Besucherzählung, zaehlung.js)
   }
 
   window.openBaukasten = openBaukasten;
