@@ -129,16 +129,27 @@ app.options('*', cors(corsOptions));
 app.use('/api/stripe-webhook', express.raw({ type: 'application/json' }));
 app.use(express.json());
 
-// ─── Statische HTML-Dateien (kein Cache) ─────────────────────────
+// ─── Keine statischen Dateien vom Server ─────────────────────────
+// Die Seite kommt von GitHub Pages. Früher stand hier express.static(__dirname):
+// Das gab über die api-Adresse den ganzen Repo-Ordner heraus (server.js,
+// stammdaten.json, Menue/, liefergebiet/). Nicht wieder einbauen (test/kein-quelltext.test.js).
+// Einzige Ausnahme, feste Liste: das Bildzeichen des Logos für die Seiten nach dem Klick auf
+// einen Link in den Werbe-Mails (werbung-server.js; dort gilt img-src 'self'). Beim Start einmal
+// gelesen, ausgeliefert wird nur genau dieser Pfad.
 const path = require('path');
-app.use(express.static(path.join(__dirname), {
-  etag: false,
-  setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.html')) {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-    }
-  }
-}));
+const OEFFENTLICHE_DATEIEN = {
+  '/img/logo-zeichen.png': { datei: path.join(__dirname, 'img', 'logo-zeichen.png'), typ: 'image/png' },
+};
+for (const [pfad, f] of Object.entries(OEFFENTLICHE_DATEIEN)) {
+  let inhalt = null;
+  try { inhalt = fs.readFileSync(f.datei); }
+  catch (e) { console.warn(`⚠️  ${pfad} nicht lesbar: ${e.message}`); }
+  app.get(pfad, (req, res) => {
+    if (!inhalt) return res.status(404).end();
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.type(f.typ).send(inhalt);
+  });
+}
 
 // ─── MongoDB ─────────────────────────────────────────────────────
 if (!process.env.MONGODB_URI) {
