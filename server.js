@@ -450,6 +450,10 @@ require('./zaehlung-server')(app, { express, mongoose, auth, Order });
 // GET/POST /api/werbung/bestaetigen, GET/POST /api/werbung/abmelden; nachBestellung(order) unten
 const werbungDienst = require('./werbung-server')(app, { express, mongoose, getResend, FRONTEND });
 
+// OPT:WERKZEUG – interne Schnittstelle für das Auswertungs-Werkzeug (werkzeug-server.js):
+// /api/intern/uebersicht, /aktionen, /aktion/test, /aktion/senden hinter WERKZEUG_SCHLUESSEL
+require('./werkzeug-server')(app, { express, mongoose, Order, werbung: werbungDienst, FRONTEND });
+
 // ═══════════════════════════════════════════════════════════════
 // PUBLIC ROUTES
 // ═══════════════════════════════════════════════════════════════

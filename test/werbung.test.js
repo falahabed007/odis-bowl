@@ -154,7 +154,7 @@ function speicherImSpeicher() {
 
 function lauf(speicher, postfach, jetzt, extra = {}) {
   return WS.anmeldungAnfragen({ speicher, laden: LADEN, basis: 'https://api.odis-oelde.com', absender: 'Odi’s Bowl <bestellungen@odis-oelde.com>',
-    antwortAn: 'pizzeriahamm@gmail.com', haekchenAm: new Date('2026-12-06T11:15:00Z'),
+    antwortAn: 'info@odis-oelde.de', haekchenAm: new Date('2026-12-06T11:15:00Z'),
     senden: async n => { postfach.push(n); return { ok: true, id: 're_' + postfach.length }; }, jetzt, email: ' Lea@Example.org ', vorname: 'Lea',
     version: W.VERSION, bestellNr: 1001, ...extra });
 }
@@ -165,7 +165,7 @@ test('Bestellung mit Häkchen: Eintrag offen, genau eine Mail, Token nur als Has
   assert.equal(post.length, 1);
   assert.equal(post[0].to, 'lea@example.org');
   assert.equal(post[0].from, 'Odi’s Bowl <bestellungen@odis-oelde.com>');
-  assert.equal(post[0].reply_to, 'pizzeriahamm@gmail.com');
+  assert.equal(post[0].reply_to, 'info@odis-oelde.de');
   assert.match(post[0].text, /am 06\.12\.2026 um 12:15 Uhr/, 'Zeitpunkt des Häkchens, nicht der Mail');
   const d = sp.docs.get('lea@example.org');
   assert.equal(d.status, 'offen');
