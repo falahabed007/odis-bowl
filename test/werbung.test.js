@@ -283,6 +283,13 @@ test('Anschlussstellen: Seite, Server, Pages', () => {
   assert.doesNotMatch(server, /await werbungDienst\.nachBestellung/);
   // Pages liefert bei Oelde das ganze Repo aus (path '.'), werbung.js geht damit mit
   assert.match(yml, /path: '\.'/);
+  // Wortlaut im Datenschutz-Abschnitt, auf den „Mehr dazu“ springt – an allen drei Stellen des Datenschutztexts
+  assert.match(lies('datenschutz.html'), new RegExp('<h3>' + W.TEXTE.datenschutzAbschnitt + '</h3>'));
+  for (const html of [index, lies('account.html')]) assert.match(html, new RegExp('>' + W.TEXTE.datenschutzAbschnitt + '</h4>'));
+  for (const html of [index, lies('datenschutz.html'), lies('account.html')]) {
+    assert.match(html, /Häkchen „Angebote und Aktionen von Odi’s Bowl per E-Mail erhalten“/);
+    assert.match(html, /odisbowlGemerkt/);
+  }
 });
 
 // ─── Routen mit echtem Express und einem Speicher, der nur mitschreibt ─────────────
