@@ -33,6 +33,8 @@ const GESPERRTE_FELDER = [
   // Vorbestellung: setzt nur der Server nach der Pruefung (vorbestellung.js),
   // auch die erste Zeile von note
   'wunschzeit', 'vorbestellung',
+  // OPT:ZAEHLUNG – Herkunft: setzt nur der Server nach der Prüfung (zaehlung-server.js)
+  'herkunft',
 ];
 
 /**
