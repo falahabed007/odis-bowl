@@ -122,8 +122,8 @@ test('Repo: index.html, robots.txt, sitemap.xml und manifest.webmanifest sind au
   assert.match(index, /<title>Odi’s Bowl Oelde – Bowls online bestellen \| Lieferung &amp; Abholung<\/title>/);
   assert.match(index, /<meta name="theme-color" content="#ffffff">/);
   assert.equal((index.match(/name="theme-color"/g) || []).length, 1);
-  // Pages liefert bei Oelde das ganze Repo aus (deploy.yml path '.'): robots.txt, sitemap.xml und
-  // manifest.webmanifest gehen damit ohne Erlaubt-Liste mit
+  const yml = fs.readFileSync(path.join(wurzel, '.github', 'workflows', 'deploy.yml'), 'utf8');
+  for (const f of ['robots.txt', 'sitemap.xml', 'manifest.webmanifest']) assert.match(yml, new RegExp(`\\b${f.replace('.', '\\.')}\\b`), f);
 });
 
 test('Oelde: Lieferung nach Fahrstrecke (seo.lieferorte), Browserleiste aus seo.themenfarbe', () => {
