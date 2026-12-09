@@ -6080,6 +6080,11 @@ body.modal-open {
     });
   }
 </script>
+<!-- OPT:ZURUECK – „Zurück“ schließt das oberste Fenster (Warenkorb, Kasse, Auswahl, Bowl-Baukasten), die Seite bleibt offen -->
+<script src="zurueck.js"></script>
+<script>
+  if (window.Zurueck) Zurueck.starten();
+</script>
 
 </body>
 </html>

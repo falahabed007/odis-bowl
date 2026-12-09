@@ -38,7 +38,7 @@ jobs:
           mkdir _site
           for f in index.html account.html impressum.html datenschutz.html \
                    config.js CNAME liefergebiet.js liefergebiet.json baukasten.js nachbestellen.js \
-                   zaehlung.js merken.js formular.js app-tipp.js werbung.js \
+                   zaehlung.js merken.js formular.js app-tipp.js werbung.js zurueck.js \
                    manifest.webmanifest google4c576adfd93aed56.html robots.txt sitemap.xml; do
             cp "$f" _site/
           done
